@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA STUDIO | Curated Minimalist Tech, Audio &amp; Workspace Essentials</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans for headings, Inter for clean UI & pricing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF9F6',
+            obsidian: '#111111',
+            terracotta: '#E85D3F',
+            terracottaDark: '#D14B2E',
+            sage: '#2E6F40',
+            stoneBorder: '#E7E5E0',
+            mutedInk: '#57534E',
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #faf9f6;
+      --surface-white: #ffffff;
+      --ink-obsidian: #111111;
+      --accent-terracotta: #e85d3f;
+      --accent-sage: #2e6f40;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-obsidian);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Glassmorphic sticky navbar */
+    .glass-header {
+      background: rgba(250, 249, 246, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+    }
+
+    /* Subtle floating elevation animation on hero showcase */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .hero-float-card {
+      animation: floatGentle 6s ease-in-out infinite;
+    }
+
+    /* Smooth drawer & modal transitions */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #faf9f6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d6d3cd;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #111111;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- ==================== 1. TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-obsidian text-white text-xs sm:text-sm py-2.5 px-4 text-center relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="text-stone-300">Complimentary Express Shipping on Orders Over $75</span>
+      <span class="hidden sm:inline text-stone-600">|</span>
+      <button
+        id="copy-promo-btn"
+        type="button"
+        title="Click to copy promo code AURA20"
+        class="inline-flex items-center gap-1.5 font-semibold text-white bg-white/10 hover:bg-terracotta px-2.5 py-0.5 rounded-full transition-colors cursor-pointer"
+      >
+        <span>Use Code <strong class="tracking-wider">AURA20</strong> for 20% Off</span>
+        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+      </button>
+      <span id="copy-promo-toast" class="hidden text-xs font-semibold text-emerald-400 ml-1">
+        Copied!
+      </span>
+    </div>
+  </div>
+
+  <!-- ==================== 2. STICKY GLASSMORPHIC NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 glass-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 sm:h-20">
+        
+        <!-- Left: Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-obsidian text-white flex items-center justify-center group-hover:bg-terracotta transition-colors">
+            <span class="font-display font-extrabold text-lg tracking-tighter">A</span>
+          </div>
+          <span class="font-display text-xl sm:text-2xl font-extrabold tracking-[0.14em] uppercase text-obsidian">
+            AURA STUDIO
+          </span>
+        </a>
+
+        <!-- Center: Desktop Anchor Links -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+          <a href="#featured" class="text-sm font-medium text-obsidian/80 hover:text-terracotta transition-colors">New Arrivals</a>
+          <a href="#featured" class="text-sm font-medium text-obsidian/80 hover:text-terracotta transition-colors">Featured</a>
+          <a href="#collections" class="text-sm font-medium text-obsidian/80 hover:text-terracotta transition-colors">Collections</a>
+          <a href="#reviews" class="text-sm font-medium text-obsidian/80 hover:text-terracotta transition-colors">Reviews</a>
+        </nav>
+
+        <!-- Right: Search Toggle, Cart Trigger & Mobile Menu Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Search Bar Toggle Button -->
+          <button
+            id="search-toggle-btn"
+            type="button"
+            aria-label="Toggle product search"
+            class="p-2.5 rounded-xl text-obsidian hover:bg-black/5 transition-colors"
+          >
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Slide-Over Cart Trigger -->
+          <button
+            id="open-cart-btn"
+            type="button"
+            aria-label="Open shopping cart"
+            class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-obsidian hover:bg-terracotta text-white text-sm font-semibold transition-colors shadow-sm"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Cart</span>
+            <span
+              id="cart-count-badge"
+              class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-terracotta text-white text-xs font-bold"
+            >
+              2
+            </span>
+          </button>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            class="md:hidden p-2.5 rounded-xl border border-stoneBorder bg-white text-obsidian hover:border-obsidian transition-colors"
+          >
+            <i data-lucide="menu" id="icon-hamburger" class="w-5 h-5"></i>
+            <i data-lucide="x" id="icon-close-menu" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Live Search Bar -->
+      <div id="live-search-bar" class="hidden pb-4">
+        <div class="relative max-w-xl mx-auto">
+          <i data-lucide="search" class="w-4 h-4 text-mutedInk absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="product-search-input"
+            placeholder="Search headphones, desk mats, aluminum stands, backpacks..."
+            class="w-full pl-11 pr-20 py-3 rounded-2xl bg-white border border-stoneBorder text-sm text-obsidian placeholder-mutedInk focus:outline-none focus:border-obsidian shadow-sm"
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-terracotta hover:underline px-2 py-1"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden bg-white border-t border-stoneBorder px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#featured" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-obsidian hover:bg-alabaster">New Arrivals</a>
+      <a href="#featured" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-obsidian hover:bg-alabaster">Featured Products</a>
+      <a href="#collections" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-obsidian hover:bg-alabaster">Collections</a>
+      <a href="#promo-banner" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-terracotta hover:bg-alabaster">Autumn Bundle Event (-25%)</a>
+      <a href="#reviews" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-obsidian hover:bg-alabaster">Customer Reviews</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 3. ASYMMETRIC HERO SPLIT SHOWCASE ==================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-16 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Content Column (7 cols on lg) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stoneBorder shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-obsidian">
+              Autumn / Winter Hardware Drop 04
+            </span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-obsidian leading-[1.08]">
+            Elevated Essentials for <span class="text-terracotta">Modern Living.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-mutedInk leading-relaxed max-w-xl">
+            Precision-milled acoustic audio, architectural desk instruments, and weatherproof everyday carry—designed to declutter your space and sharpen your focus.
+          </p>
+
+          <!-- Primary & Secondary Conversion CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <a
+              href="#featured"
+              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm sm:text-base transition-all transform hover:-translate-y-0.5 shadow-lg shadow-terracotta/25"
+            >
+              <span>Shop Featured Collection</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+
+            <a
+              href="#collections"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white hover:bg-obsidian text-obsidian hover:text-white border border-stoneBorder hover:border-obsidian font-semibold text-sm sm:text-base transition-all"
+            >
+              <span>Explore Lookbook</span>
+            </a>
+          </div>
+
+          <!-- Verified Rating Proof -->
+          <div class="pt-4 flex flex-wrap items-center gap-4 border-t border-stoneBorder/80">
+            <div class="flex items-center gap-1 text-amber-500" aria-label="4.9 out of 5 stars">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            </div>
+            <p class="text-sm text-obsidian font-medium">
+              <strong>4.9/5</strong> from <strong>4,200+</strong> verified buyers
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Column (5 cols on lg) -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden bg-white border border-stoneBorder shadow-xl aspect-[4/5] sm:aspect-[4/4] lg:aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x1000/ffffff/111111?text=AURA+ONE+ANC+HEADPHONES';"
+              alt="Aura One ANC Studio Headphones in Matte Obsidian"
+              class="w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
+
+            <!-- Floating Hero Product Card -->
+            <div class="hero-float-card absolute bottom-5 left-5 right-5 rounded-2xl bg-white/95 backdrop-blur-md p-4 border border-white shadow-xl flex items-center justify-between gap-3">
+              <div>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-sage bg-sage/10 px-2 py-0.5 rounded-md mb-1">
+                  Flagship Release
+                </span>
+                <h2 class="font-display font-bold text-sm sm:text-base text-obsidian">
+                  Aura One ANC Headphones
+                </h2>
+                <p class="text-xs text-mutedInk">40hr Battery • Anodized Aluminum • $249</p>
+              </div>
+              <button
+                type="button"
+                onclick="addToCartById(1)"
+                class="shrink-0 px-4 py-2.5 rounded-xl bg-obsidian hover:bg-terracotta text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                + Add
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 4-Column Trust Strip -->
+      <div class="mt-14 rounded-3xl bg-white border border-stoneBorder p-6 sm:p-8 shadow-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-alabaster border border-stoneBorder flex items-center justify-center text-terracotta shrink-0">
+              <i data-lucide="truck" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-sm text-obsidian">Free 2-Day Shipping</h3>
+              <p class="text-xs text-mutedInk mt-0.5">On all orders above $75</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-alabaster border border-stoneBorder flex items-center justify-center text-sage shrink-0">
+              <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-sm text-obsidian">30-Day Risk-Free Trial</h3>
+              <p class="text-xs text-mutedInk mt-0.5">Effortless returns, zero fees</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-alabaster border border-stoneBorder flex items-center justify-center text-obsidian shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-sm text-obsidian">2-Year Warranty</h3>
+              <p class="text-xs text-mutedInk mt-0.5">Full hardware coverage</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-alabaster border border-stoneBorder flex items-center justify-center text-sage shrink-0">
+              <i data-lucide="leaf" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-sm text-obsidian">Sustainably Crafted</h3>
+              <p class="text-xs text-mutedInk mt-0.5">100% recycled aluminum &amp; packaging</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FEATURED PRODUCT SHOWCASE ==================== -->
+    <section id="featured" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-stoneBorder/70">
+      <!-- Header & Category Filter Pills -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-terracotta block mb-2">
+            Curated Hardware
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-obsidian tracking-tight">
+            Featured Essentials
+          </h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter featured products">
+          <button type="button" data-category="All" class="category-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-obsidian text-white transition-all cursor-pointer">
+            All
+          </button>
+          <button type="button" data-category="Audio" class="category-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-obsidian border border-stoneBorder hover:border-obsidian transition-all cursor-pointer">
+            Audio
+          </button>
+          <button type="button" data-category="Workspace" class="category-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-obsidian border border-stoneBorder hover:border-obsidian transition-all cursor-pointer">
+            Workspace
+          </button>
+          <button type="button" data-category="Carry" class="category-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-obsidian border border-stoneBorder hover:border-obsidian transition-all cursor-pointer">
+            Carry
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty Search State Message -->
+      <div id="no-products-found" class="hidden text-center py-16 bg-white rounded-3xl border border-stoneBorder">
+        <p class="font-display text-xl font-bold text-obsidian">No matching products found</p>
+        <p class="text-sm text-mutedInk mt-1">Try resetting your search query or switching categories.</p>
+        <button type="button" id="reset-filters-btn" class="mt-4 px-5 py-2.5 rounded-xl bg-obsidian text-white text-xs font-semibold uppercase tracking-wider">
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- 8-Product Responsive Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+        <!-- Product cards injected dynamically via JS for synchronized Quick View & Cart state -->
+      </div>
+    </section>
+
+    <!-- ==================== 5. HIGH-IMPACT PROMOTIONAL BANNER & COUNTDOWN ==================== -->
+    <section id="promo-banner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div class="rounded-3xl bg-obsidian text-white overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+        
+        <!-- Left Promo Copy & Live Countdown (7 cols) -->
+        <div class="lg:col-span-7 p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-terracotta/20 border border-terracotta/40 text-terracotta text-xs font-bold uppercase tracking-wider mb-5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Limited-Time Bundle Offer</span>
+          </div>
+
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            THE AUTUMN WORKSPACE EVENT
+          </h2>
+          <p class="text-stone-300 text-base sm:text-lg mt-3 max-w-xl leading-relaxed">
+            Save up to <strong class="text-white">25% on Desk &amp; Audio Bundles</strong>. Pair the Aura Studio Monitor Light, Keychron Tactile Board, and Acoustic Desk Mat in one cohesive setup.
+          </p>
+
+          <!-- Live Ticking JavaScript Countdown Timer -->
+          <div class="grid grid-cols-4 gap-3 sm:gap-4 max-w-md my-8" aria-label="Promotion countdown timer">
+            <div class="rounded-2xl bg-white/10 border border-white/10 p-3 sm:p-4 text-center">
+              <span id="cd-days" class="font-display text-2xl sm:text-3xl font-extrabold text-white block">02</span>
+              <span class="text-[11px] uppercase tracking-wider text-stone-400">Days</span>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/10 p-3 sm:p-4 text-center">
+              <span id="cd-hours" class="font-display text-2xl sm:text-3xl font-extrabold text-white block">14</span>
+              <span class="text-[11px] uppercase tracking-wider text-stone-400">Hours</span>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/10 p-3 sm:p-4 text-center">
+              <span id="cd-mins" class="font-display text-2xl sm:text-3xl font-extrabold text-white block">45</span>
+              <span class="text-[11px] uppercase tracking-wider text-stone-400">Mins</span>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/10 p-3 sm:p-4 text-center">
+              <span id="cd-secs" class="font-display text-2xl sm:text-3xl font-extrabold text-terracotta block">30</span>
+              <span class="text-[11px] uppercase tracking-wider text-stone-400">Secs</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="#featured"
+              class="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm sm:text-base transition-all shadow-lg shadow-terracotta/30"
+            >
+              <span>Shop Desk &amp; Audio Bundles</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <span class="text-xs text-stone-400">Auto-applied at checkout • Free express courier</span>
+          </div>
+        </div>
+
+        <!-- Right Bundle Visual (5 cols) -->
+        <div class="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px]">
+          <img
+            src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1000&q=85"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x800/1c1c1c/ffffff?text=AUTUMN+WORKSPACE+BUNDLE';"
+            alt="Minimalist architectural desk setup with laptop, mechanical keyboard, and warm task lighting"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-obsidian via-obsidian/30 to-transparent"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 6. SHOP BY COLLECTION (BENTO GRID) ==================== -->
+    <section id="collections" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-sage block mb-2">
+            Curated Environments
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-obsidian tracking-tight">
+            Shop by Collection
+          </h2>
+        </div>
+        <p class="text-sm text-mutedInk max-w-md">
+          Thoughtfully engineered systems tailored for deep studio focus, sonic immersion, and effortless transit.
+        </p>
+      </div>
+
+      <!-- 3-Card Asymmetric Bento Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Large Bento Card 1: Desk Architecture (7 cols) -->
+        <a
+          href="#featured"
+          onclick="filterByCollection('Workspace')"
+          class="group lg:col-span-7 relative rounded-3xl overflow-hidden bg-white border border-stoneBorder min-h-[340px] sm:min-h-[420px] flex flex-col justify-end p-7 sm:p-9 shadow-xs"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=1200&q=85"
+            onerror="this.onerror=null;this.src='https://placehold.co/1000x700/e7e5e0/111111?text=DESK+ARCHITECTURE';"
+            alt="Minimalist desk architecture collection"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+          <div class="relative z-10 text-white max-w-md">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold uppercase tracking-wider mb-3">
+              12 Modular Pieces
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold">Desk Architecture</h3>
+            <p class="text-sm text-stone-200 mt-1.5">
+              CNC-machined risers, wool felt desk mats, and magnetic cable organizers.
+            </p>
+            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-white mt-4 group-hover:text-terracotta transition-colors">
+              <span>Explore Workspace</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+            </span>
+          </div>
+        </a>
+
+        <!-- Right Stacked Column (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          
+          <!-- Bento Card 2: Studio Audio -->
+          <a
+            href="#featured"
+            onclick="filterByCollection('Audio')"
+            class="group relative rounded-3xl overflow-hidden bg-white border border-stoneBorder min-h-[200px] flex-1 flex flex-col justify-end p-7 shadow-xs"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x450/111111/ffffff?text=STUDIO+AUDIO';"
+              alt="Studio audio headphones and speakers"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+            <div class="relative z-10 text-white">
+              <h3 class="font-display text-2xl font-extrabold">Studio Audio</h3>
+              <p class="text-xs sm:text-sm text-stone-200 mt-1">Reference-grade ANC headphones &amp; tactile speakers.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta mt-3">
+                <span>Shop Audio</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </div>
+          </a>
+
+          <!-- Bento Card 3: Everyday Carry -->
+          <a
+            href="#featured"
+            onclick="filterByCollection('Carry')"
+            class="group relative rounded-3xl overflow-hidden bg-white border border-stoneBorder min-h-[200px] flex-1 flex flex-col justify-end p-7 shadow-xs"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x450/2e6f40/ffffff?text=EVERYDAY+CARRY';"
+              alt="Weatherproof everyday carry tech backpack"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+            <div class="relative z-10 text-white">
+              <h3 class="font-display text-2xl font-extrabold">Everyday Carry</h3>
+              <p class="text-xs sm:text-sm text-stone-200 mt-1">Ballistic nylon tech folios, slings, and commuter packs.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta mt-3">
+                <span>Shop Carry</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"></i>
+              </span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. VERIFIED BUYER REVIEWS & NEWSLETTER CTA ==================== -->
+    <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-stoneBorder/70">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.18em] text-terracotta block mb-2">
+          Trusted by Creators &amp; Architects
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-obsidian">
+          Designed to Last. Loved Daily.
+        </h2>
+      </div>
+
+      <!-- 3 Verified Review Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <article class="rounded-3xl bg-white border border-stoneBorder p-7 flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex text-amber-400 gap-0.5">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-sage bg-sage/10 px-2.5 py-0.5 rounded-full">
+                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified Buyer
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-obsidian leading-relaxed">
+              &ldquo;The Aura One headphones replaced two studio pairs I owned. Zero clamping fatigue after 8-hour editing days and the brushed aluminum hinges feel indestructible.&rdquo;
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stoneBorder/70 flex items-center justify-between">
+            <div>
+              <p class="font-display font-bold text-sm text-obsidian">Julian Vance</p>
+              <p class="text-xs text-mutedInk">Sound Director, Portland</p>
+            </div>
+            <span class="text-xs text-mutedInk">Aura One ANC</span>
+          </div>
+        </article>
+
+        <article class="rounded-3xl bg-white border border-stoneBorder p-7 flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex text-amber-400 gap-0.5">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-sage bg-sage/10 px-2.5 py-0.5 rounded-full">
+                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified Buyer
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-obsidian leading-relaxed">
+              &ldquo;Every item from Aura Studio has an intentional weight and tactile finish. The Merino desk mat and anodized laptop stand transformed my home office overnight.&rdquo;
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stoneBorder/70 flex items-center justify-between">
+            <div>
+              <p class="font-display font-bold text-sm text-obsidian">Claire Lindqvist</p>
+              <p class="text-xs text-mutedInk">Industrial Designer, Chicago</p>
+            </div>
+            <span class="text-xs text-mutedInk">Desk Riser Pro</span>
+          </div>
+        </article>
+
+        <article class="rounded-3xl bg-white border border-stoneBorder p-7 flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex text-amber-400 gap-0.5">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-sage bg-sage/10 px-2.5 py-0.5 rounded-full">
+                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified Buyer
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-obsidian leading-relaxed">
+              &ldquo;Took the Nomad 22L Pack through torrential rain in Tokyo—not a single drop reached my MacBook or camera gear. Easily the smartest carry investment I have made.&rdquo;
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stoneBorder/70 flex items-center justify-between">
+            <div>
+              <p class="font-display font-bold text-sm text-obsidian">Kenji Takahashi</p>
+              <p class="text-xs text-mutedInk">Product Architect, Seattle</p>
+            </div>
+            <span class="text-xs text-mutedInk">Nomad 22L Pack</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- High-Converting Newsletter CTA Box -->
+      <div class="rounded-3xl bg-white border border-stoneBorder p-8 sm:p-12 lg:p-14 shadow-sm relative overflow-hidden">
+        <div class="max-w-2xl mx-auto text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-terracotta/10 text-terracotta text-xs font-bold uppercase tracking-wider mb-3">
+            Join 48,000+ Design-Obsessed Members
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-obsidian">
+            Unlock 15% Off Your First Order + Early Drop Access
+          </h2>
+          <p class="text-sm sm:text-base text-mutedInk mt-3">
+            Receive private invites to limited hardware editions, workspace setup guides, and your instant 15% welcome code.
+          </p>
+
+          <form id="newsletter-cta-form" novalidate class="mt-7 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+            <label for="cta-email-input" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="cta-email-input"
+              placeholder="Enter your email address..."
+              required
+              class="flex-1 px-5 py-4 rounded-2xl bg-alabaster border border-stoneBorder text-sm text-obsidian placeholder-mutedInk focus:outline-none focus:border-obsidian"
+            />
+            <button
+              type="submit"
+              class="px-7 py-4 rounded-2xl bg-obsidian hover:bg-terracotta text-white font-semibold text-sm uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
+            >
+              Unlock 15% Off
+            </button>
+          </form>
+
+          <!-- Validation / Instant Code Reveal Box -->
+          <div id="newsletter-feedback" class="hidden mt-4 text-sm font-medium"></div>
+
+          <p class="text-xs text-mutedInk mt-4">
+            Zero spam. Unsubscribe in one click anytime.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. CLEAN MULTI-COLUMN FOOTER ==================== -->
+  <footer class="bg-white border-t border-stoneBorder pt-16 pb-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-stoneBorder">
+        
+        <!-- Brand Story (2 cols) -->
+        <div class="lg:col-span-2 space-y-4">
+          <a href="#top" class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-obsidian text-white flex items-center justify-center">
+              <span class="font-display font-extrabold text-base">A</span>
+            </div>
+            <span class="font-display text-xl font-extrabold tracking-[0.14em] uppercase text-obsidian">
+              AURA STUDIO
+            </span>
+          </a>
+          <p class="text-sm text-mutedInk leading-relaxed max-w-sm">
+            We craft tactile hardware, acoustic audio, and modular workspace tools designed to bring calm clarity to modern work and life.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="#top" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-alabaster border border-stoneBorder hover:border-obsidian flex items-center justify-center text-obsidian transition">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#top" aria-label="Twitter" class="w-9 h-9 rounded-xl bg-alabaster border border-stoneBorder hover:border-obsidian flex items-center justify-center text-obsidian transition">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+            </a>
+            <a href="#top" aria-label="YouTube" class="w-9 h-9 rounded-xl bg-alabaster border border-stoneBorder hover:border-obsidian flex items-center justify-center text-obsidian transition">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Shop Links -->
+        <div>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-obsidian mb-4">Shop</h3>
+          <ul class="space-y-2.5 text-sm text-mutedInk">
+            <li><a href="#featured" onclick="filterByCollection('All')" class="hover:text-obsidian transition">All Essentials</a></li>
+            <li><a href="#featured" onclick="filterByCollection('Audio')" class="hover:text-obsidian transition">Studio Audio</a></li>
+            <li><a href="#featured" onclick="filterByCollection('Workspace')" class="hover:text-obsidian transition">Desk Architecture</a></li>
+            <li><a href="#featured" onclick="filterByCollection('Carry')" class="hover:text-obsidian transition">Everyday Carry</a></li>
+            <li><a href="#promo-banner" class="hover:text-terracotta transition font-medium">Autumn Bundles</a></li>
+          </ul>
+        </div>
+
+        <!-- Support Links -->
+        <div>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-obsidian mb-4">Support</h3>
+          <ul class="space-y-2.5 text-sm text-mutedInk">
+            <li><a href="#reviews" class="hover:text-obsidian transition">Track Your Order</a></li>
+            <li><a href="#reviews" class="hover:text-obsidian transition">30-Day Trial &amp; Returns</a></li>
+            <li><a href="#reviews" class="hover:text-obsidian transition">2-Year Hardware Warranty</a></li>
+            <li><a href="#reviews" class="hover:text-obsidian transition">Sustainability Report</a></li>
+            <li><a href="#reviews" class="hover:text-obsidian transition">Contact Concierge</a></li>
+          </ul>
+        </div>
+
+        <!-- Studio Flagships -->
+        <div>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-obsidian mb-4">Showrooms</h3>
+          <ul class="space-y-2.5 text-sm text-mutedInk">
+            <li>SoHo, New York</li>
+            <li>Abbot Kinney, Venice</li>
+            <li>Shoreditch, London</li>
+            <li>Aoyama, Tokyo</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Payment Badges -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedInk">
+        <p>&copy; 2026 AURA STUDIO Inc. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded-md bg-alabaster border border-stoneBorder font-semibold text-obsidian">VISA</span>
+          <span class="px-2.5 py-1 rounded-md bg-alabaster border border-stoneBorder font-semibold text-obsidian">MASTERCARD</span>
+          <span class="px-2.5 py-1 rounded-md bg-alabaster border border-stoneBorder font-semibold text-obsidian">AMEX</span>
+          <span class="px-2.5 py-1 rounded-md bg-alabaster border border-stoneBorder font-semibold text-obsidian">APPLE PAY</span>
+          <span class="px-2.5 py-1 rounded-md bg-alabaster border border-stoneBorder font-semibold text-obsidian">SHOP PAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 9. PRODUCT QUICK VIEW MODAL ==================== -->
+  <div
+    id="quick-view-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qv-title"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+  >
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-stoneBorder grid grid-cols-1 md:grid-cols-2 relative animate-[fadeIn_0.2s_ease-out]">
+      <!-- Close Modal Button -->
+      <button
+        id="close-qv-btn"
+        type="button"
+        aria-label="Close Quick View"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-obsidian text-obsidian hover:text-white border border-stoneBorder flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Left Image -->
+      <div class="bg-alabaster aspect-square md:aspect-auto h-full">
+        <img id="qv-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <!-- Right Product Details -->
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <span id="qv-category" class="text-xs font-bold uppercase tracking-wider text-terracotta"></span>
+          <h3 id="qv-title" class="font-display text-2xl font-extrabold text-obsidian mt-1"></h3>
+          <div class="flex items-center gap-3 mt-2">
+            <span id="qv-price" class="text-xl font-bold text-obsidian"></span>
+            <span id="qv-rating" class="text-xs font-semibold text-mutedInk"></span>
+          </div>
+          <p id="qv-desc" class="text-sm text-mutedInk leading-relaxed mt-4"></p>
+
+          <!-- Key Specs List -->
+          <ul id="qv-specs" class="mt-4 space-y-1.5 text-xs text-obsidian font-medium"></ul>
+
+          <!-- Color Swatch Selector -->
+          <div class="mt-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-mutedInk block mb-2">
+              Finish: <strong id="qv-selected-color" class="text-obsidian"></strong>
+            </span>
+            <div id="qv-swatches" class="flex items-center gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Quantity + Add to Cart -->
+        <div class="mt-7 pt-5 border-t border-stoneBorder flex items-center gap-3">
+          <div class="inline-flex items-center rounded-xl border border-stoneBorder bg-alabaster">
+            <button type="button" id="qv-qty-minus" aria-label="Decrease quantity" class="px-3.5 py-3 text-obsidian hover:text-terracotta font-bold cursor-pointer">-</button>
+            <span id="qv-qty-val" class="px-3 text-sm font-bold text-obsidian">1</span>
+            <button type="button" id="qv-qty-plus" aria-label="Increase quantity" class="px-3.5 py-3 text-obsidian hover:text-terracotta font-bold cursor-pointer">+</button>
+          </div>
+          <button
+            type="button"
+            id="qv-add-btn"
+            class="flex-1 py-3.5 px-5 rounded-xl bg-obsidian hover:bg-terracotta text-white font-semibold text-sm transition-colors cursor-pointer"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 10. FUNCTIONAL SLIDE-OVER SHOPPING CART DRAWER ==================== -->
+  <div id="cart-drawer-overlay" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs drawer-backdrop">
+    <aside
+      id="cart-drawer-panel"
+      aria-label="Shopping Cart"
+      class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between transform translate-x-full drawer-panel"
+    >
+      <!-- Cart Header -->
+      <div class="p-6 border-b border-stoneBorder flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-obsidian"></i>
+          <h2 class="font-display text-lg font-extrabold text-obsidian">Your Cart</h2>
+          <span id="drawer-item-count" class="text-xs font-semibold text-mutedInk">(2 items)</span>
+        </div>
+        <button
+          id="close-cart-btn"
+          type="button"
+          aria-label="Close Cart"
+          class="p-2 rounded-xl hover:bg-alabaster text-obsidian transition-colors cursor-pointer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress Bar -->
+      <div class="px-6 py-3 bg-alabaster border-b border-stoneBorder text-xs">
+        <p id="shipping-progress-text" class="font-medium text-obsidian mb-1.5">
+          You unlocked <strong class="text-sage">Complimentary Express Shipping!</strong>
+        </p>
+        <div class="w-full h-1.5 rounded-full bg-stoneBorder overflow-hidden">
+          <div id="shipping-progress-bar" class="h-full bg-sage transition-all duration-300" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-5">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <!-- Cart Footer & Simulated Checkout -->
+      <div class="p-6 border-t border-stoneBorder bg-alabaster space-y-4">
+        <div id="checkout-confirmation" class="hidden p-3.5 rounded-2xl bg-sage/15 border border-sage/30 text-sage text-xs font-semibold">
+          Order confirmed! Thank you for shopping with AURA STUDIO. Your dispatch confirmation is on its way.
+        </div>
+
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-mutedInk">
+            <span>Shipping</span>
+            <span id="cart-shipping-label" class="font-medium text-sage">FREE</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-obsidian pt-1">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">$0.00</span>
+          </div>
+        </div>
+
+        <button
+          id="checkout-btn"
+          type="button"
+          class="w-full py-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm uppercase tracking-wider transition-colors shadow-lg shadow-terracotta/20 cursor-pointer"
+        >
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== INTERACTIVE STOREFRONT JAVASCRIPT ==================== -->
+  <script>
+    // Curated 8-Product Catalog
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'Aura One ANC Headphones',
+        category: 'Audio',
+        price: 249,
+        rating: '4.9 (840)',
+        badge: 'Bestseller',
+        badgeColor: 'bg-obsidian text-white',
+        image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Obsidian Matte', hex: '#111111' },
+          { name: 'Warm Silver', hex: '#D6D3CD' },
+          { name: 'Terracotta', hex: '#E85D3F' }
+        ],
+        description: 'Custom 40mm beryllium drivers with adaptive hybrid noise cancellation and memory-foam lambskin ear cushions.',
+        specs: ['40-Hour Battery Life', 'USB-C Lossless DAC Audio', 'CNC Anodized Aluminum Frame']
+      },
+      {
+        id: 2,
+        name: 'Monolith Aluminum Laptop Riser',
+        category: 'Workspace',
+        price: 89,
+        rating: '4.9 (512)',
+        badge: 'New',
+        badgeColor: 'bg-sage text-white',
+        image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Space Gray', hex: '#3F3F46' },
+          { name: 'Raw Silver', hex: '#E4E4E7' }
+        ],
+        description: 'Elevates laptops up to 17" to ergonomic eye level while creating tucked storage underneath for keyboards and drives.',
+        specs: ['Bead-Blasted 5mm Alloy', 'Silicone Anti-Slip Pads', 'Integrated Rear Cable Pass-Through']
+      },
+      {
+        id: 3,
+        name: 'Tactile 75% Mechanical Keyboard',
+        category: 'Workspace',
+        price: 179,
+        rating: '4.8 (630)',
+        badge: '-20%',
+        badgeColor: 'bg-terracotta text-white',
+        image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Chalk & Charcoal', hex: '#27272A' },
+          { name: 'Alabaster Cream', hex: '#F5F5F4' }
+        ],
+        description: 'Gasket-mounted wireless mechanical keyboard with pre-lubed silent tactile switches and PBT double-shot keycaps.',
+        specs: ['Multi-Device Bluetooth 5.3 + USB-C', 'Hot-Swappable PCB', 'CNC Aluminum Rotary Dial']
+      },
+      {
+        id: 4,
+        name: 'Nomad 22L Weatherproof Pack',
+        category: 'Carry',
+        price: 165,
+        rating: '4.9 (415)',
+        badge: 'Bestseller',
+        badgeColor: 'bg-obsidian text-white',
+        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Pitch Black', hex: '#18181B' },
+          { name: 'Forest Sage', hex: '#2E6F40' }
+        ],
+        description: 'Structured daily commuter backpack engineered with 1680D recycled ballistic Cordura and YKK AquaGuard zippers.',
+        specs: ['Suspended 16" Laptop Vault', 'Luggage Pass-Through Strap', 'Magnetic Quick-Access Tech Pouch']
+      },
+      {
+        id: 5,
+        name: 'Pulse Mini Reference Speaker',
+        category: 'Audio',
+        price: 139,
+        rating: '4.8 (290)',
+        badge: 'New',
+        badgeColor: 'bg-sage text-white',
+        image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Obsidian', hex: '#111111' },
+          { name: 'Sandstone', hex: '#D6CFC7' }
+        ],
+        description: '360-degree room-filling acoustic clarity housed in a compact, splash-proof machined aluminum enclosure.',
+        specs: ['18-Hour Playback', 'True Wireless Stereo Pairing', 'IP67 Dust & Water Resistant']
+      },
+      {
+        id: 6,
+        name: 'Merino Wool Felt Desk Mat',
+        category: 'Workspace',
+        price: 58,
+        rating: '4.9 (910)',
+        badge: '',
+        badgeColor: '',
+        image: 'https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Heather Charcoal', hex: '#44403C' },
+          { name: 'Oatmeal Melange', hex: '#D6D3D1' }
+        ],
+        description: '3mm dense German Merino wool felt with natural cork backing to anchor your workspace and soften acoustics.',
+        specs: ['90cm × 42cm Extended Size', 'Natural Anti-Slip Cork Base', 'Water-Repellent Lanolin Finish']
+      },
+      {
+        id: 7,
+        name: 'Transit Leather Tech Folio',
+        category: 'Carry',
+        price: 78,
+        rating: '4.7 (340)',
+        badge: '',
+        badgeColor: '',
+        image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Saddle Terracotta', hex: '#C2593F' },
+          { name: 'Obsidian Grain', hex: '#1C1917' }
+        ],
+        description: 'Flat-lay accordion organizer crafted from vegetable-tanned full-grain leather for chargers, SSDs, and stylus pens.',
+        specs: ['Origami Flat-Lay Opening', 'RFID-Shielded Passport Pocket', 'Elastic Loops for 6 Cables']
+      },
+      {
+        id: 8,
+        name: 'Halo Asymmetric Task Light',
+        category: 'Workspace',
+        price: 119,
+        rating: '4.9 (475)',
+        badge: '-20%',
+        badgeColor: 'bg-terracotta text-white',
+        image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Matte Black', hex: '#111111' },
+          { name: 'Brushed Brass', hex: '#B48A4E' }
+        ],
+        description: 'Zero-glare optical desk lamp with stepless warm-to-cool color temperature dial and ambient auto-dimming sensor.',
+        specs: ['CRI > 97 True Color Accuracy', '2700K–5600K Stepless Dial', 'Weighted Solid Steel Base']
+      }
+    ];
+
+    // Storefront State
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let selectedProductColors = {}; // { productId: colorIndex }
+    let quickViewProduct = null;
+    let quickViewQty = 1;
+
+    // Pre-populated Cart for Immediate Visual Feedback
+    let cart = [
+      { id: 1, name: 'Aura One ANC Headphones', price: 249, color: 'Obsidian Matte', image: PRODUCTS[0].image, qty: 1 },
+      { id: 6, name: 'Merino Wool Felt Desk Mat', price: 58, color: 'Heather Charcoal', image: PRODUCTS[5].image, qty: 1 }
+    ];
+
+    // Initialize default color selections
+    PRODUCTS.forEach((p) => {
+      selectedProductColors[p.id] = 0;
+    });
+
+    // Render Product Grid
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('no-products-found');
+
+      const filtered = PRODUCTS.filter((p) => {
+        const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+        const matchesSearch =
+          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.description.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((product) => {
+          const activeColorIdx = selectedProductColors[product.id] || 0;
+          const swatchesHtml = product.colors
+            .map(
+              (c, idx) => `
+              <button
+                type="button"
+                aria-label="Select ${c.name}"
+                title="${c.name}"
+                onclick="selectCardColor(${product.id}, ${idx})"
+                class="w-4 h-4 rounded-full border transition-transform cursor-pointer ${
+                  idx === activeColorIdx ? 'ring-2 ring-offset-2 ring-obsidian scale-110 border-white' : 'border-black/20 hover:scale-110'
+                }"
+                style="background-color: ${c.hex};"
+              ></button>
+            `
+            )
+            .join('');
+
+          return `
+            <article class="group bg-white rounded-3xl border border-stoneBorder overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+              <div>
+                <!-- Product Image Container with Hover Overlay -->
+                <div class="relative aspect-[4/4] bg-alabaster overflow-hidden">
+                  <img
+                    src="${product.image}"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x600/faf9f6/111111?text=${encodeURIComponent(product.name)}';"
+                    alt="${product.name}"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  ${
+                    product.badge
+                      ? `<span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${product.badgeColor}">${product.badge}</span>`
+                      : ''
+                  }
+
+                  <!-- Hover Action Bar (Desktop & Tap Accessible) -->
+                  <div class="absolute inset-x-3 bottom-3 flex items-center gap-2 opacity-100 sm:opacity-0 sm:translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                    <button
+                      type="button"
+                      onclick="openQuickView(${product.id})"
+                      class="flex-1 py-2.5 px-3 rounded-xl bg-white/95 hover:bg-obsidian text-obsidian hover:text-white text-xs font-bold backdrop-blur-md shadow-md transition-colors cursor-pointer"
+                    >
+                      Quick View
+                    </button>
+                    <button
+                      type="button"
+                      onclick="addToCartById(${product.id})"
+                      class="py-2.5 px-3.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
+                    >
+                      + Cart
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Product Details -->
+                <div class="p-5">
+                  <div class="flex items-center justify-between text-xs text-mutedInk mb-1">
+                    <span class="font-medium uppercase tracking-wider">${product.category}</span>
+                    <span class="inline-flex items-center gap-1 font-semibold text-obsidian">
+                      <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                      ${product.rating}
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-base text-obsidian group-hover:text-terracotta transition-colors">
+                    <button type="button" onclick="openQuickView(${product.id})" class="text-left cursor-pointer">
+                      ${product.name}
+                    </button>
+                  </h3>
+                </div>
+              </div>
+
+              <!-- Bottom Row: Swatches & Price -->
+              <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-stoneBorder/50">
+                <div class="flex items-center gap-2">
+                  ${swatchesHtml}
+                </div>
+                <span class="font-display font-extrabold text-base text-obsidian">$${product.price}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Swap Color Swatch on Product Card
+    window.selectCardColor = function (productId, colorIdx) {
+      selectedProductColors[productId] = colorIdx;
+      renderProducts();
+    };
+
+    // Category Filter Handler
+    function setActiveCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.category-pill').forEach((btn) => {
+        if (btn.getAttribute('data-category') === cat) {
+          btn.className = 'category-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-obsidian text-white transition-all cursor-pointer';
+        } else {
+          btn.className = 'category-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-obsidian border border-stoneBorder hover:border-obsidian transition-all cursor-pointer';
+        }
+      });
+      renderProducts();
+    }
+
+    window.filterByCollection = function (cat) {
+      setActiveCategory(cat);
+    };
+
+    // Quick View Modal Logic
+    window.openQuickView = function (productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      quickViewProduct = product;
+      quickViewQty = 1;
+      const colorIdx = selectedProductColors[product.id] || 0;
+
+      document.getElementById('qv-img').src = product.image;
+      document.getElementById('qv-img').alt = product.name;
+      document.getElementById('qv-category').textContent = product.category;
+      document.getElementById('qv-title').textContent = product.name;
+      document.getElementById('qv-price').textContent = `$${product.price}`;
+      document.getElementById('qv-rating').textContent = `★ ${product.rating} Verified Reviews`;
+      document.getElementById('qv-desc').textContent = product.description;
+      document.getElementById('qv-qty-val').textContent = '1';
+
+      document.getElementById('qv-specs').innerHTML = product.specs
+        .map((s) => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span><span>${s}</span></li>`)
+        .join('');
+
+      renderQuickViewSwatches(product, colorIdx);
+      document.getElementById('quick-view-modal').classList.remove('hidden');
+    };
+
+    function renderQuickViewSwatches(product, activeIdx) {
+      document.getElementById('qv-selected-color').textContent = product.colors[activeIdx].name;
+      document.getElementById('qv-swatches').innerHTML = product.colors
+        .map(
+          (c, idx) => `
+          <button
+            type="button"
+            onclick="selectQuickViewColor(${idx})"
+            class="w-7 h-7 rounded-full border transition-transform cursor-pointer ${
+              idx === activeIdx ? 'ring-2 ring-offset-2 ring-obsidian scale-110 border-white' : 'border-black/20'
+            }"
+            style="background-color: ${c.hex};"
+            title="${c.name}"
+          ></button>
+        `
+        )
+        .join('');
+    }
+
+    window.selectQuickViewColor = function (idx) {
+      if (!quickViewProduct) return;
+      selectedProductColors[quickViewProduct.id] = idx;
+      renderQuickViewSwatches(quickViewProduct, idx);
+      renderProducts();
+    };
+
+    function closeQuickView() {
+      document.getElementById('quick-view-modal').classList.add('hidden');
+      quickViewProduct = null;
+    }
+
+    // Cart Operations
+    window.addToCartById = function (productId, qty = 1) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const colorIdx = selectedProductColors[product.id] || 0;
+      const chosenColor = product.colors[colorIdx].name;
+      const existing = cart.find((item) => item.id === product.id && item.color === chosenColor);
+
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          color: chosenColor,
+          image: product.image,
+          qty
+        });
+      }
+
+      document.getElementById('checkout-confirmation').classList.add('hidden');
+      renderCart();
+      openCartDrawer();
+    };
+
+    window.updateCartQty = function (index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    };
+
+    window.removeCartItem = function (index) {
+      cart.splice(index, 1);
+      renderCart();
+    };
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const countBadge = document.getElementById('cart-count-badge');
+      const drawerCount = document.getElementById('drawer-item-count');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const shippingText = document.getElementById('shipping-progress-text');
+      const shippingBar = document.getElementById('shipping-progress-bar');
+      const shippingLabel = document.getElementById('cart-shipping-label');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      countBadge.textContent = totalItems;
+      drawerCount.textContent = `(${totalItems} ${totalItems === 1 ? 'item' : 'items'})`;
+      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+      // Free Shipping threshold ($75)
+      if (subtotal >= 75) {
+        shippingText.innerHTML = 'You unlocked <strong class="text-sage">Complimentary Express Shipping!</strong>';
+        shippingBar.style.width = '100%';
+        shippingLabel.textContent = 'FREE';
+        shippingLabel.className = 'font-medium text-sage';
+      } else {
+        const remaining = (75 - subtotal).toFixed(2);
+        const pct = Math.min(100, Math.round((subtotal / 75) * 100));
+        shippingText.innerHTML = `Add <strong>$${remaining}</strong> more for <strong>Free Express Shipping</strong>`;
+        shippingBar.style.width = `${pct}%`;
+        shippingLabel.textContent = subtotal === 0 ? '$0.00' : '$9.00';
+        shippingLabel.className = 'font-medium text-obsidian';
+      }
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14">
+            <p class="font-display font-bold text-base text-obsidian">Your cart is currently empty</p>
+            <p class="text-xs text-mutedInk mt-1">Explore our featured audio &amp; workspace essentials.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart
+        .map(
+          (item, idx) => `
+          <div class="flex gap-4 pb-5 border-b border-stoneBorder/70">
+            <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-2xl object-cover bg-alabaster border border-stoneBorder shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-display font-bold text-sm text-obsidian truncate">${item.name}</h4>
+                <button type="button" onclick="removeCartItem(${idx})" aria-label="Remove item" class="text-mutedInk hover:text-terracotta text-xs cursor-pointer">
+                  Remove
+                </button>
+              </div>
+              <p class="text-xs text-mutedInk mt-0.5">${item.color}</p>
+              <div class="flex items-center justify-between mt-3">
+                <div class="inline-flex items-center rounded-lg border border-stoneBorder bg-alabaster">
+                  <button type="button" onclick="updateCartQty(${idx}, -1)" class="px-2.5 py-1 text-xs font-bold text-obsidian hover:text-terracotta cursor-pointer">-</button>
+                  <span class="px-2 text-xs font-bold text-obsidian">${item.qty}</span>
+                  <button type="button" onclick="updateCartQty(${idx}, 1)" class="px-2.5 py-1 text-xs font-bold text-obsidian hover:text-terracotta cursor-pointer">+</button>
+                </div>
+                <span class="font-display font-bold text-sm text-obsidian">$${(item.price * item.qty).toFixed(2)}</span>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function openCartDrawer() {
+      const overlay = document.getElementById('cart-drawer-overlay');
+      const panel = document.getElementById('cart-drawer-panel');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const overlay = document.getElementById('cart-drawer-overlay');
+      const panel = document.getElementById('cart-drawer-panel');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 320);
+    }
+
+    // Live Promotional Countdown Timer (Starts from 2d 14h 45m 30s)
+    function startPromoCountdown() {
+      let totalSeconds = 2 * 86400 + 14 * 3600 + 45 * 60 + 30;
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-mins');
+      const secsEl = document.getElementById('cd-secs');
+
+      setInterval(() => {
+        if (totalSeconds <= 0) return;
+        totalSeconds--;
+        const d = Math.floor(totalSeconds / 86400);
+        const h = Math.floor((totalSeconds % 86400) / 3600);
+        const m = Math.floor((totalSeconds % 3600) / 60);
+        const s = totalSeconds % 60;
+
+        daysEl.textContent = String(d).padStart(2, '0');
+        hoursEl.textContent = String(h).padStart(2, '0');
+        minsEl.textContent = String(m).padStart(2, '0');
+        secsEl.textContent = String(s).padStart(2, '0');
+      }, 1000);
+    }
+
+    // DOM Ready Event Wiring
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      renderProducts();
+      renderCart();
+      startPromoCountdown();
+
+      // Promo Code Click-to-Copy (execCommand fallback for iframe reliability)
+      document.getElementById('copy-promo-btn').addEventListener('click', () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = 'AURA20';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {}
+        document.body.removeChild(tempInput);
+
+        const toast = document.getElementById('copy-promo-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2200);
+      });
+
+      // Mobile Hamburger Menu
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const iconHam = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close-menu');
+
+      mobileToggle.addEventListener('click', () => {
+        const isHidden = mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden');
+        iconHam.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+        mobileToggle.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.add('hidden');
+          iconHam.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      // Live Search Toggle & Input
+      const searchToggleBtn = document.getElementById('search-toggle-btn');
+      const searchBar = document.getElementById('live-search-bar');
+      const searchInput = document.getElementById('product-search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+
+      searchToggleBtn.addEventListener('click', () => {
+        searchBar.classList.toggle('hidden');
+        if (!searchBar.classList.contains('hidden')) {
+          searchInput.focus();
+        }
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+        renderProducts();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderProducts();
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        setActiveCategory('All');
+      });
+
+      // Category Filter Pills
+      document.querySelectorAll('.category-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setActiveCategory(btn.getAttribute('data-category'));
+        });
+      });
+
+      // Quick View Controls
+      document.getElementById('close-qv-btn').addEventListener('click', closeQuickView);
+      document.getElementById('quick-view-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'quick-view-modal') closeQuickView();
+      });
+      document.getElementById('qv-qty-minus').addEventListener('click', () => {
+        if (quickViewQty > 1) {
+          quickViewQty--;
+          document.getElementById('qv-qty-val').textContent = String(quickViewQty);
+        }
+      });
+      document.getElementById('qv-qty-plus').addEventListener('click', () => {
+        quickViewQty++;
+        document.getElementById('qv-qty-val').textContent = String(quickViewQty);
+      });
+      document.getElementById('qv-add-btn').addEventListener('click', () => {
+        if (!quickViewProduct) return;
+        const id = quickViewProduct.id;
+        const qty = quickViewQty;
+        closeQuickView();
+        addToCartById(id, qty);
+      });
+
+      // Cart Drawer Controls
+      document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+      document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cart-drawer-overlay').addEventListener('click', (e) => {
+        if (e.target.id === 'cart-drawer-overlay') closeCartDrawer();
+      });
+
+      document.getElementById('checkout-btn').addEventListener('click', () => {
+        if (cart.length === 0) return;
+        cart = [];
+        renderCart();
+        document.getElementById('checkout-confirmation').classList.remove('hidden');
+      });
+
+      // Newsletter Signup Form Validation & Instant Code Reveal
+      const newsletterForm = document.getElementById('newsletter-cta-form');
+      const newsletterInput = document.getElementById('cta-email-input');
+      const newsletterFeedback = document.getElementById('newsletter-feedback');
+
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailVal = newsletterInput.value.trim();
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+        if (!valid) {
+          newsletterFeedback.className = 'mt-4 text-sm font-medium text-terracotta';
+          newsletterFeedback.textContent = 'Please enter a valid email address to unlock your 15% code.';
+          newsletterFeedback.classList.remove('hidden');
+          return;
+        }
+
+        newsletterFeedback.className = 'mt-4 inline-block px-4 py-2.5 rounded-xl bg-sage/15 border border-sage/30 text-sage text-sm font-semibold';
+        newsletterFeedback.innerHTML = 'Welcome to AURA STUDIO! Use code <strong class="underline tracking-wider">WELCOME15</strong> at checkout for 15% off.';
+        newsletterFeedback.classList.remove('hidden');
+        newsletterForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
